@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "googlesheet-mcp": {
+      "type": "streamable_http",
+      "url": "https://YOUR_INTERNAL_MCP_URL/googlesheet-mcp",
+      "note": "Replace with the actual Shopee Data Platform MCP URL. On Data Studio, configure via AI Setting → MCP tab instead."
+    }
+  }
+}

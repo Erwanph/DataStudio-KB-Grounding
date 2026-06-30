@@ -1,0 +1,31 @@
+{"query": "Instant GMV last week", "expected": ["instant"]}
+{"query": "write query for instant orders this month", "expected": ["instant"]}
+{"query": "how is instant delivery defined", "expected": ["instant"]}
+{"query": "q-commerce metrics by country", "expected": ["instant"]}
+{"query": "quick commerce revenue this month", "expected": ["instant"]}
+{"query": "dwd_instant_order schema columns", "expected": ["instant"]}
+{"query": "active instant buyers by country last quarter", "expected": ["instant"]}
+{"query": "dark store order volume per week", "expected": ["instant"]}
+{"query": "on-demand delivery orders count", "expected": ["instant"]}
+{"query": "instant GMV excluding test orders", "expected": ["instant"]}
+{"query": "on-time rate by carrier last month", "expected": ["logistics"]}
+{"query": "last-mile SLA performance by lane", "expected": ["logistics"]}
+{"query": "shipping fulfillment metrics this week", "expected": ["logistics"]}
+{"query": "parcel delivery lead time by region", "expected": ["logistics"]}
+{"query": "3PL courier performance report", "expected": ["logistics"]}
+{"query": "dws_logistics_sla schema", "expected": ["logistics"]}
+{"query": "failed delivery rate this week", "expected": ["logistics"]}
+{"query": "otd by country last quarter", "expected": ["logistics"]}
+{"query": "first-mile pickup SLA compliance", "expected": ["logistics"]}
+{"query": "how is delivery time calculated", "expected": ["logistics"]}
+{"query": "instant orders that missed the last-mile SLA", "expected": ["instant", "logistics"]}
+{"query": "q-commerce parcel on-time rate by carrier", "expected": ["instant", "logistics"]}
+{"query": "instant GMV and shipping SLA by country", "expected": ["instant", "logistics"]}
+{"query": "on-demand delivery courier performance this month", "expected": ["instant", "logistics"]}
+{"query": "how does ROW_NUMBER work in SQL", "expected": []}
+{"query": "what is a window function", "expected": []}
+{"query": "explain date_trunc with an example", "expected": []}
+{"query": "how to join two tables in PrestoSQL", "expected": []}
+{"query": "what is a CTE and when should I use it", "expected": []}
+{"query": "translate the query to SparkSQL syntax", "expected": [], "note": "boundary: translate contains no manifest keyword"}
+{"query": "Q-comm revenue trends", "expected": [], "note": "known_miss: paraphrase of q-commerce, no manifest keyword match"}

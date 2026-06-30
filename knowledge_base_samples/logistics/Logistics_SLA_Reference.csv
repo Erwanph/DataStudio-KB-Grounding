@@ -1,0 +1,16 @@
+# Logistics_SLA_Reference (sample export of a Google Sheet). Two logical tabs concatenated.
+# TAB 1: sla_thresholds — on-time SLA threshold (hours) by lane/region (value-illustration)
+section,lane,region,sla_threshold_hours,notes
+sla_thresholds,intra_city,ID,24,Same-city last-mile
+sla_thresholds,intra_region,ID,48,Within-island
+sla_thresholds,inter_region,ID,96,Cross-island (e.g. Java->Sumatra)
+sla_thresholds,intra_city,SG,12,Dense urban last-mile
+sla_thresholds,intra_city,MY,24,
+sla_thresholds,inter_region,MY,72,East<->West Malaysia
+# TAB 2: carrier_map — carrier/3PL code -> display name (synonym evidence)
+section,carrier_code,carrier_name,type,notes
+carrier_map,SPX,Shopee Xpress,in_house,Primary in-house 3PL
+carrier_map,JNE,JNE Express,3pl,
+carrier_map,JNT,J&T Express,3pl,
+carrier_map,GRB,Grab Express,instant_3pl,Used for Instant lane handoffs
+carrier_map,NPX,Ninja Xpress,3pl,
