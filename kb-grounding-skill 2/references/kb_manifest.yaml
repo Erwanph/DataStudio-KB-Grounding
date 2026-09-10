@@ -1,0 +1,97 @@
+# KB Manifest — the durable, version-controlled routing registry.
+# Maps each KB topic -> trigger signals + Google Drive doc IDs/URLs.
+# This is the ONLY file analysts edit when metrics/docs change. Commit it.
+#
+# Structure per topic (mirrors BIRD's four evidence types so docs stay
+# machine-routable AND human-maintainable):
+#   keywords      - high-signal domain terms (lexical router input)
+#   aliases       - analyst jargon / synonyms that map to this topic
+#   table_hints   - warehouse table/view names that imply this topic
+#   drive[]       - canonical docs: {id, title, kind, covers}
+#                   id    = Google Drive file ID (the long string in the URL)
+#                   kind  = gdoc | gsheet | confluence
+#                           gsheet     → read via googlesheet-mcp (already connected)
+#                           gdoc/pdf   → read via Google Drive MCP (add via AI Setting → MCP)
+#                           confluence → read via confluence-mcp (already connected)
+#                   covers= which metrics/rules this doc defines (for self-check)
+
+version: 1
+routing:
+  # Minimum keyword hits to consider a topic matched. 1 = permissive.
+  min_hits: 1
+  # If multiple topics clear min_hits, load all of them (multi-topic).
+  multi_topic: true
+
+topics:
+
+  instant:
+    keywords:
+      - instant
+      - quick commerce
+      - q-commerce
+      - qcommerce
+      - on-demand
+      - on demand
+      - instant delivery
+      - instant gmv
+      - instant order
+      - instant orders
+    aliases:
+      - quick commerce gmv
+      - rapid delivery
+      - 10-minute delivery
+      - dark store
+    table_hints:
+      - dwd_instant_order
+      - dws_instant_gmv
+      - instant_order_fact
+    drive:
+      # Upload kb_drive_upload/Instant_KB.xlsx to Drive, open as a Google Sheet,
+      # then paste its Sheet ID here.
+      - id: 1mJq8Hs9fa6P7LsEj0lSSBWpt0MY0LzEBLLpbcXW6YOY
+        title: Instant_KB
+        kind: gsheet
+        covers:
+          - "Metrics tab: Instant GMV, Instant Orders, Active Instant Buyers (formulas + filters)"
+          - "Business_Rules tab: test-account exclusion, order status map, timezone, currency"
+          - "Schema tab: dwd_instant_order, dws_instant_gmv"
+
+  logistics:
+    keywords:
+      - logistics
+      - last-mile
+      - last mile
+      - first-mile
+      - first mile
+      - shipping
+      - fulfillment
+      - fulfilment
+      - parcel
+      - parcels
+      - sla
+      - delivery time
+      - on-time rate
+      - on time rate
+      - courier
+      - 3pl
+      - lead time
+    aliases:
+      - shipping sla
+      - delivery performance
+      - otd
+      - on-time delivery
+      - failed delivery
+    table_hints:
+      - dwd_parcel_event
+      - dws_logistics_sla
+      - parcel_tracking_fact
+    drive:
+      # Upload kb_drive_upload/Logistics_KB.xlsx to Drive, open as a Google Sheet,
+      # then paste its Sheet ID here.
+      - id: 1WMiIUiEHbKejO1_k8ntYEq-xUGxdbbU4uaLc9uahiC0
+        title: Logistics_KB
+        kind: gsheet
+        covers:
+          - "Metrics tab: On-Time Rate, Delivery Lead Time, Failed-Delivery Rate"
+          - "SLA_Thresholds + Carrier_Map tabs (value illustration / synonym)"
+          - "Schema tab: dwd_parcel_event, dws_logistics_sla"
